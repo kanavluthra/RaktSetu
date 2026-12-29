@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="gb-preload-lock">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>getBlood.com</title>
+
+  <style>
+    /* =========================================================================
+       PRELOADER STYLES
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #0a0a0c;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Immediate scroll lock while preloader is active */
+    html.gb-preload-lock,
+    body.gb-preload-lock {
+      overflow: hidden !important;
+      height: 100% !important;
+      touch-action: none;
+    }
+
+    #gb-preloader {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 99999;
+      background: #000000;
+      transform: translateY(0);
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+  </style>
+
+  <link rel="stylesheet" href="styles/preloader.css">
+  <script src="scripts/preloader.js" defer></script>
+</head>
+<body class="gb-preload-lock">
+  <!-- preloader -->
+  <div id="gb-preloader">
+    <canvas id="gb-canvas"></canvas>
+    <div id="gb-pill-wrap">
+      <div id="gb-loading-pill">
+        <span class="gb-pill-label">
+          loading<span class="gb-pill-dot">.</span><span class="gb-pill-dot">.</span><span class="gb-pill-dot">.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODYYYYYYYYYYYYYYYYYYYY -->
+  <main id="app">
+    <h1>Fuck You</h1>
+  </main>
+
+</body>
+</html>
