@@ -51,6 +51,8 @@
   </style>
 
   <link rel="stylesheet" href="styles/preloader.css">
+  <link rel="stylesheet" href="styles/dock.css">
+  <script src="scripts/dock.js" defer></script>
   <script src="scripts/preloader.js" defer></script>
 </head>
 <body class="gb-preload-lock">
@@ -67,9 +69,62 @@
   </div>
 
   <!-- BODYYYYYYYYYYYYYYYYYYYY -->
-  <main id="app">
-    <h1>Fuck You</h1>
+  <main class="stage" id="app">
+    <section id="panel-appeals" class="tab-panel active" role="tabpanel" aria-labelledby="tab-appeals">
+      <h1>Fuck You 1</h1>
+    </section>
+
+    <section id="panel-request" class="tab-panel" role="tabpanel" aria-labelledby="tab-request">
+      <h1>Fuck You 2</h1>
+    </section>
+
+    <section id="panel-donate" class="tab-panel" role="tabpanel" aria-labelledby="tab-donate">
+      <h1>Fuck You 3</h1>
+    </section>
   </main>
+
+  <div class="capsule-dock">
+    <nav class="liquid-capsule" id="liquidCapsule" aria-label="Primary navigation">
+      <!-- Layer 0: Static colorless localized frosted glass backdrop -->
+      <div class="capsule-backdrop" aria-hidden="true"></div>
+
+      <!-- Layer 1A: Tap glow blooms & hover specular sheen -->
+      <div class="capsule-glow-layer" id="capsuleGlowLayer" aria-hidden="true">
+        <div class="capsule-sheen" id="capsuleSheen"></div>
+      </div>
+
+      <!-- Layer 1B: Border-masked glass rim flare -->
+      <div class="capsule-rim-layer" id="capsuleRimLayer" aria-hidden="true"></div>
+
+      <!-- Layer 2: Active glass pill + interactive buttons -->
+      <div class="capsule-track" id="capsuleTrack" role="tablist" aria-label="getBlood sections">
+        <div class="liquid-pill" id="liquidPill" aria-hidden="true"></div>
+
+        <button type="button" class="nav-btn" id="tab-appeals" data-tab="appeals" role="tab" aria-selected="true" aria-controls="panel-appeals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          <span>Appeals</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="tab-request" data-tab="request" role="tab" aria-selected="false" aria-controls="panel-request">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            <line x1="12" y1="11" x2="12" y2="17"/>
+            <line x1="9" y1="14" x2="15" y2="14"/>
+          </svg>
+          <span>Request</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="tab-donate" data-tab="donate" role="tab" aria-selected="false" aria-controls="panel-donate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Donate</span>
+        </button>
+      </div>
+    </nav>
+  </div>
 
 </body>
 </html>

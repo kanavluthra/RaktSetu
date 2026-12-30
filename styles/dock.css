@@ -1,0 +1,288 @@
+.stage {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    background-color: #000000;
+    display: grid;
+    place-items: center;
+}
+
+.tab-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.tab-panel.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.tab-panel.slide-from-right {
+    animation: slideFromRight 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tab-panel.slide-from-left {
+    animation: slideFromLeft 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideFromRight {
+    from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+    }
+    to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes slideFromLeft {
+    from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+    }
+    to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    }
+}
+
+.hello-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ============================================================
+    ISOLATED FIXED BOTTOM LIQUID GLASS CAPSULE
+    ============================================================ */
+.capsule-dock {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    perspective: 700px;
+    pointer-events: none;
+}
+
+.liquid-capsule {
+    position: relative;
+    width: min(332px, calc(100vw - 32px));
+    height: 48px;
+    border-radius: 9999px;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    transform-style: preserve-3d;
+}
+
+/* Layer 0: Static colorless localized liquid glass backdrop */
+.capsule-backdrop {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 0;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px) saturate(90%) brightness(0.95);
+    -webkit-backdrop-filter: blur(12px) saturate(90%) brightness(0.95);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+/* Layer 1A: Tap glow blooms & desktop hover specular sheen */
+.capsule-glow-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Layer 1B: Border-masked glass rim flare at tap coordinates */
+.capsule-rim-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+.capsule-sheen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.13) 0%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transition: opacity 200ms ease;
+}
+
+.capsule-sheen.visible {
+    opacity: 1;
+}
+
+.tap-glow {
+    position: absolute;
+    width: 116px;
+    height: 116px;
+    margin-left: -58px;
+    margin-top: -58px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 44%,
+    rgba(255, 255, 255, 0) 74%
+    );
+    will-change: transform, opacity;
+    animation: tapGlowBloom 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tapGlowBloom {
+    0% {
+    transform: scale(0.26);
+    opacity: 0.96;
+    }
+    100% {
+    transform: scale(2.05);
+    opacity: 0;
+    }
+}
+
+.rim-flare {
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    margin-left: -66px;
+    margin-top: -66px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.35) 38%,
+    rgba(255, 255, 255, 0) 72%
+    );
+    will-change: transform, opacity;
+    animation: rimFlareAnim 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rimFlareAnim {
+    0% {
+    transform: scale(0.42);
+    opacity: 0.95;
+    }
+    100% {
+    transform: scale(1.72);
+    opacity: 0;
+    }
+}
+
+/* Layer 2: Interactive Track, Active Glass Pill & Buttons */
+.capsule-track {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+}
+
+.liquid-pill {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    height: calc(100% - 8px);
+    border-radius: 9999px;
+    z-index: 0;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    will-change: transform, width;
+    transform-origin: center center;
+}
+
+.nav-btn {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    height: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.52);
+    transition: color 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-btn[aria-selected="true"] {
+    color: rgba(255, 255, 255, 0.96);
+    font-weight: 600;
+}
+
+.nav-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: -3px;
+    border-radius: 9999px;
+}
+
+.nav-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-panel.slide-from-right,
+    .tab-panel.slide-from-left,
+    .tap-glow,
+    .rim-flare {
+    animation: none !important;
+    }
+}
