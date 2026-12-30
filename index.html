@@ -6,9 +6,6 @@
   <title>getBlood.com</title>
 
   <style>
-    /* =========================================================================
-       PRELOADER STYLES
-       ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -52,10 +49,19 @@
 
   <link rel="stylesheet" href="styles/preloader.css">
   <link rel="stylesheet" href="styles/dock.css">
+  <link rel="stylesheet" href="styles/header.css">
   <script src="scripts/dock.js" defer></script>
   <script src="scripts/preloader.js" defer></script>
 </head>
 <body class="gb-preload-lock">
+
+  <header class="raktsetu-header" role="banner">
+    <div class="raktsetu-header__blur-base" aria-hidden="true"></div>
+    <div class="raktsetu-header__blur-top" aria-hidden="true"></div>
+    <div class="raktsetu-header__scrim" aria-hidden="true"></div>
+    <h1 class="raktsetu-header__title">RaktSetu</h1>
+  </header>
+
   <!-- preloader -->
   <div id="gb-preloader">
     <canvas id="gb-canvas"></canvas>
@@ -83,6 +89,8 @@
     </section>
   </main>
 
+
+  <!-- DOCK -->
   <div class="capsule-dock">
     <nav class="liquid-capsule" id="liquidCapsule" aria-label="Primary navigation">
       <!-- Layer 0: Static colorless localized frosted glass backdrop -->

@@ -159,7 +159,7 @@
     if ("letterSpacing" in ctx) {
         ctx.letterSpacing = "-0.03em";
     }
-    ctx.fillText("getBlood.com", w / 2, h / 2);
+    ctx.fillText("RaktSetu.com", w / 2, h / 2);
     ctx.restore();
     }
 
