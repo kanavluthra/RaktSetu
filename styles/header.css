@@ -51,7 +51,7 @@
 }
 
 /* Centered Brand Title — No Buttons, No Icons */
-.raktsetu-header__title {
+/* .raktsetu-header__title {
     position: relative;
     z-index: 4;
     margin: 0;
@@ -63,4 +63,9 @@
     color: #ffffff;
     text-align: center;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+} */
+
+.header__logo {
+    height: 50px;
+    z-index: 4;
 }
