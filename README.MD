@@ -21,10 +21,10 @@ During medical emergencies, finding the right blood group quickly often relies o
 - **Custom Startup Preloader** - Lightweight JavaScript preloader featuring a 4-stage animation sequence, 16-bubble Lissajous drift, crimson blood-fill effect, and a liquid glass loading capsule.
 
 ### Roadmap (In Future)
-- **Smart Radius Matching** — Spatial donor discovery powered by PostgreSQL + PostGIS.
-- **Masked Contact Relay** — Privacy-first communication between donors and patients without exposing personal phone numbers publicly.
-- **Automated Expiry Tracking** — Time-bound appeals that automatically close once fulfilled or expired.
-- **Live Shareable Status Cards** — Dynamic social/WhatsApp preview cards showing blood group, hospital, and real-time fulfilment status.
+- **Smart Radius Matching** - Spatial donor discovery powered by PostgreSQL + PostGIS.
+- **Masked Contact Relay** - Privacy-first communication between donors and patients without exposing personal phone numbers publicly.
+- **Automated Expiry Tracking** - Time-bound appeals that automatically close once fulfilled or expired.
+- **Live Shareable Status Cards** - Dynamic social/WhatsApp preview cards showing blood group, hospital, and real-time fulfilment status.
 
 ---
 
@@ -33,8 +33,8 @@ During medical emergencies, finding the right blood group quickly often relies o
 | Layer | Current | Planned Architecture |
 | :--- | :--- | :--- |
 | **Frontend** | HTML5, CSS3, Vanilla JavaScript | PWA / Next.js |
-| **Backend API** | — | FastAPI (Python) |
-| **Database** | — | PostgreSQL + PostGIS (Neon) |
+| **Backend API** | -- | FastAPI (Python) |
+| **Database** | -- | PostgreSQL + PostGIS (Neon) |
 | **Hosting** | Cloudflare Pages | Cloudflare Pages / Vercel |
 
 ---
