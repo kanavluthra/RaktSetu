@@ -1,4 +1,4 @@
-# getBlood
+# RaktSetu
 
 A peer-to-peer urgent blood donation and coordination platform designed to connect patients and hospitals with nearby verified donors when every minute counts.
 
@@ -8,7 +8,7 @@ A peer-to-peer urgent blood donation and coordination platform designed to conne
 
 ## Overview
 
-During medical emergencies, finding the right blood group quickly often relies on scattered WhatsApp forwards that go stale within hours. **getBlood** centralises urgent appeals into a fast, mobile-friendly interface where patients can submit verified requests and nearby donors can filter and respond immediately.
+During medical emergencies, finding the right blood group quickly often relies on scattered WhatsApp forwards that go stale within hours. **RaktSetu** centralises urgent appeals into a fast, mobile-friendly interface where patients can submit verified requests and nearby donors can filter and respond immediately.
 
 ---
 
@@ -42,7 +42,7 @@ During medical emergencies, finding the right blood group quickly often relies o
 ## Project Structure
 
 ```text
-getblood/
+RaktSetu/
 ├── index.html          # Main entry point and UI layout
 ├── assets/
 ├── scripts/        # Java scripts used for animations and backend processing
