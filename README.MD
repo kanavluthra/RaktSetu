@@ -63,7 +63,3 @@ RaktSetu.com/
 
 ---
 
-## Contributors
-
-- **Kanav Luthra** — [@kanavluthra](https://github.com/kanavluthra)
-- **Akshat Mishra** — [@Akshat-Mishra-py](https://github.com/Akshat-Mishra-py)
