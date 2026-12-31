@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+  const BLOOD_GROUPS = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
 
   const COMPATIBILITY = {
     'O-':  { donateTo: ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'], receiveFrom: ['O-'], tag: 'Universal Donor' },
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const state = {
-    bloodGroup: 'O+',
+    bloodGroup: null,
     urgency: 'All',
     donorsReady: 148
   };
