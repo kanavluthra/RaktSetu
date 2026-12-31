@@ -10,50 +10,83 @@
     align-items: center;
     justify-content: center;
     z-index: 100;
+    overflow: visible;
     pointer-events: none;
     user-select: none;
 }
 
-/* Layer 1: Full-header subtle base blur with tight bottom cutoff */
-.raktsetu-header__blur-base {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    backdrop-filter: blur(5px) saturate(105%);
-    -webkit-backdrop-filter: blur(5px) saturate(105%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-}
-
-/* Layer 2: Upper-half reinforcement for ~7px-8px peak blur near top/title */
-.raktsetu-header__blur-top {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    backdrop-filter: blur(3.5px);
-    -webkit-backdrop-filter: blur(3.5px);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 82%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 82%);
-}
-
-/* Layer 3: Dark top-to-bottom scrim matching OxygenOS/Android Photos */
+/* Shared positioning for blur layers & scrim */
+.raktsetu-header::before,
+.raktsetu-header::after,
+.raktsetu-header__blur-base,
+.raktsetu-header__blur-top,
 .raktsetu-header__scrim {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+}
+
+/* Layer 1 (Lowest & Lightest): extends 64px below the header */
+.raktsetu-header::before {
+    content: "";
+    bottom: -64px;
+    z-index: 1;
+    backdrop-filter: blur(1.5px) saturate(105%);
+    -webkit-backdrop-filter: blur(1.5px) saturate(105%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+}
+
+/* Layer 2 (Soft-Medium): ramps up as content approaches the logo */
+.raktsetu-header__blur-base {
+    bottom: -36px;
+    z-index: 2;
+    backdrop-filter: blur(4px) saturate(108%);
+    -webkit-backdrop-filter: blur(4px) saturate(108%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+}
+
+/* Layer 3 (Medium-Heavy): thickens directly behind the logo */
+.raktsetu-header::after {
+    content: "";
+    bottom: -8px;
     z-index: 3;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+}
+
+/* Layer 4 (Heaviest): dense frost locked to the upper edge */
+.raktsetu-header__blur-top {
+    height: 75%;
+    z-index: 4;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 100%);
+}
+
+/* Layer 5: Dark top-to-bottom scrim matching the extended blur tail */
+.raktsetu-header__scrim {
+    bottom: -64px;
+    z-index: 5;
     background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.84) 0%,
-    rgba(0, 0, 0, 0.52) 38%,
-    rgba(0, 0, 0, 0.28) 72%,
-    rgba(0, 0, 0, 0) 100%
+        to bottom,
+        rgba(5, 5, 7, 0.9) 0%,
+        rgba(5, 5, 7, 0.58) 38%,
+        rgba(5, 5, 7, 0.22) 70%,
+        rgba(5, 5, 7, 0) 100%
     );
 }
 
 /* Centered Brand Title — No Buttons, No Icons */
 /* .raktsetu-header__title {
     position: relative;
-    z-index: 4;
+    z-index: 6;
     margin: 0;
     font-family: var(--font-stack);
     font-size: 1.85rem;
@@ -66,6 +99,7 @@
 } */
 
 .header__logo {
+    position: relative;
     height: 50px;
-    z-index: 4;
+    z-index: 6;
 }
