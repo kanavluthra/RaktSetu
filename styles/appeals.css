@@ -1,0 +1,137 @@
+/* Prevent dock.css / header.css from constraining width or centering appeals */
+#app.stage {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+#panel-appeals.tab-panel {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+#panel-appeals.tab-panel.active {
+  display: block !important;
+}
+
+#panel-appeals .hero-title {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Minimal crimson glow on the top hero section */
+/* Shared ambient crimson glow base */
+.hero-blood-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow 1: Behind the Need Blood button */
+.hero-blood-glow--btn {
+  width: 420px;
+  height: 260px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 38, 38, 0.3) 0%,
+    rgba(185, 28, 28, 0.22) 50%,
+    rgba(5, 5, 7, 0) 78%
+  );
+  filter: blur(72px);
+}
+
+/* Glow 2: Centred between Live Appeals & Donors Ready */
+.hero-blood-glow--stats {
+  width: 460px;
+  height: 320px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 38, 38, 0.38) 0%,
+    rgba(185, 28, 28, 0.16) 50%,
+    rgba(5, 5, 7, 0) 78%
+  );
+  filter: blur(80px);
+}
+
+
+
+
+/* Dark glassmorphic surface */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-panel-hover {
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+/* Selected Blood Group Crimson Glow */
+.blood-card-selected {
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.18) 0%, rgba(153, 27, 27, 0.07) 100%) !important;
+  border-color: rgba(239, 68, 68, 0.65) !important;
+  box-shadow:
+    0 0 28px -4px rgba(220, 38, 38, 0.45),
+    0 0 12px -2px rgba(239, 68, 68, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Primary crimson CTA button */
+.btn-crimson {
+  background: linear-gradient(180deg, #e11d48 0%, #dc2626 100%);
+  box-shadow: 0 0 18px -6px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.btn-crimson:hover {
+  background: linear-gradient(180deg, #eb2652 0%, #e12d2d 100%);
+  box-shadow: 0 4px 16px -6px rgba(220, 38, 38, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.pulse-dot {
+  animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #050507; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }

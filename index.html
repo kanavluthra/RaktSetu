@@ -15,22 +15,24 @@
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     html, body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       margin: 0;
       padding: 0;
-      background: #0a0a0c;
+      background: #050507;
       color: #f5f5f7;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
+
+    body {
+      overflow-x: hidden;
+    }
+
 
     /* Immediate scroll lock while preloader is active */
     html.gb-preload-lock,
@@ -54,11 +56,24 @@
     }
   </style>
 
+  <!-- Styles -->
   <link rel="stylesheet" href="styles/preloader.css">
   <link rel="stylesheet" href="styles/dock.css">
   <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/appeals.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="scripts/tailwind.js"></script>
+
+  <!-- Scripts -->
   <script src="scripts/dock.js" defer></script>
   <script src="scripts/preloader.js" defer></script>
+  <script src="scripts/appeals.js" defer></script>
+
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
 </head>
 
@@ -87,19 +102,172 @@
 
   <!-- BODYYYYYYYYYYYYYYYYYYYY -->
   <main class="stage" id="app">
-    <section id="panel-appeals" class="tab-panel active" role="tabpanel">
-      <h1>Fuck You 1</h1>
+
+    <!-- SECTION 1: APPEALS -->
+    <section id="panel-appeals" class="tab-panel active min-h-screen w-full relative bg-[#050507] selection:bg-red-600/30 selection:text-red-200" role="tabpanel">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="hero-blood-glow"></div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-32">
+
+        <!-- Hero Section -->
+        <div class="pb-12 md:pb-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+
+          <!-- Left: Heading + Single-Row Buttons -->
+          <div class="flex-1 min-w-0 max-w-xl text-left">
+            <h1 class="hero-title font-display text-left text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-white leading-[1.12]">
+              Find verified blood donors nearby
+            </h1>
+
+
+            <!-- Left-Aligned Button Row -->
+            <div class="mt-8 flex flex-row flex-nowrap items-center gap-2.5 sm:gap-3">
+              <!-- Need Blood + Glow Behind It -->
+              <div class="relative shrink-0">
+                <span class="hero-blood-glow hero-blood-glow--btn" aria-hidden="true"></span>
+                <button
+                  id="btnNeedBlood"
+                  type="button"
+                  class="relative z-10 btn-crimson px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-500/50"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                  Need Blood
+                </button>
+              </div>
+
+              <!-- Donor Dashboard (z-10 keeps it above any edge bleed from the glow) -->
+              <button
+                id="btnDonorDashboard"
+                type="button"
+                class="relative z-10 glass-panel glass-panel-hover px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-medium text-zinc-200 hover:text-white inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-zinc-500/40"
+              >
+                <!-- keep existing SVG + text -->
+                Donor Dashboard
+              </button>
+
+              <div class="relative group shrink-0">
+                <button
+                  id="btnGuide"
+                  type="button"
+                  aria-label="Quick Guide"
+                  class="glass-panel glass-panel-hover w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-zinc-300 hover:text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-zinc-500/40"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                  </svg>
+                </button>
+                <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-zinc-900 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                  Quick Guide
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Two Stat Cards + Glow Between Them -->
+          <div class="relative w-full flex flex-row gap-2.5 sm:gap-4 lg:w-auto lg:justify-end shrink-0">
+            <span class="hero-blood-glow hero-blood-glow--stats" aria-hidden="true"></span>
+
+            <div class="glass-panel rounded-2xl flex-1 h-36 lg:flex-none lg:w-40 lg:h-40 p-4 flex flex-col items-center justify-center text-center relative z-10">
+              <span class="absolute top-3.5 right-3.5 w-2 h-2 rounded-full bg-red-500 pulse-dot shadow-[0_0_8px_rgba(239,68,68,0.85)]"></span>
+              <div id="statActiveAppeals" class="font-display text-4xl font-bold text-white tracking-tight">18</div>
+              <div class="text-xs font-medium text-zinc-400 mt-1.5">Live Appeals</div>
+            </div>
+
+            <div class="glass-panel rounded-2xl flex-1 h-36 lg:flex-none lg:w-40 lg:h-40 p-4 flex flex-col items-center justify-center text-center relative z-10">
+              <span class="absolute top-3.5 right-3.5 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"></span>
+              <div id="statDonorsReady" class="font-display text-4xl font-bold text-white tracking-tight">148</div>
+              <div class="text-xs font-medium text-zinc-400 mt-1.5">Donors Ready</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mid Section: 8 Blood Group Filter Cards (4x2) -->
+        <div id="bloodGroupGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4 mb-5" aria-label="Blood Group Filters"></div>
+
+        <!-- Filter Bar Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 py-3 mb-6 border-b border-white/[0.06]">
+          <div class="text-xs sm:text-[13px] text-zinc-500 font-medium">
+            Selected blood group:
+            <span id="selectedGroupLabel" class="text-zinc-300 font-semibold ml-1">O+</span>
+          </div>
+
+          <div class="relative" id="urgencyDropdownContainer">
+            <button
+              id="urgencyDropdownBtn"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.025] border border-white/[0.07] text-xs font-medium text-zinc-400 hover:text-zinc-200 hover:border-white/[0.14] transition-colors cursor-pointer focus:outline-none"
+            >
+              <span>Urgency: <span id="urgencyCurrentLabel" class="text-zinc-300">All</span></span>
+              <svg id="urgencyChevron" class="w-3.5 h-3.5 text-zinc-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+
+            <div
+              id="urgencyDropdownMenu"
+              role="listbox"
+              class="hidden absolute right-0 mt-2 w-40 rounded-xl bg-[#0e0e12]/95 backdrop-blur-xl border border-white/10 shadow-2xl py-1.5 z-30"
+            >
+              <button type="button" data-urgency="All" class="urgency-option w-full text-left px-3.5 py-2 text-xs text-zinc-200 hover:bg-white/[0.06] flex items-center justify-between cursor-pointer">
+                <span>All</span><span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+              </button>
+              <button type="button" data-urgency="Critical" class="urgency-option w-full text-left px-3.5 py-2 text-xs text-zinc-300 hover:bg-white/[0.06] flex items-center justify-between cursor-pointer">
+                <span>Critical</span><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+              </button>
+              <button type="button" data-urgency="Urgent" class="urgency-option w-full text-left px-3.5 py-2 text-xs text-zinc-300 hover:bg-white/[0.06] flex items-center justify-between cursor-pointer">
+                <span>Urgent</span><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              </button>
+              <button type="button" data-urgency="Standard" class="urgency-option w-full text-left px-3.5 py-2 text-xs text-zinc-300 hover:bg-white/[0.06] flex items-center justify-between cursor-pointer">
+                <span>Standard</span><span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Section: Appeals Grid + Empty State -->
+        <div id="appealsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" aria-label="Blood Appeals"></div>
+
+        <div id="emptyState" class="hidden glass-panel rounded-2xl p-10 text-center max-w-md mx-auto my-10">
+          <h3 class="font-display text-base font-semibold text-zinc-200">No matching appeals</h3>
+          <p class="text-xs text-zinc-400 mt-1.5">No active requests match your selected blood group and urgency level.</p>
+          <button id="btnResetFilters" type="button" class="mt-5 px-4 py-2 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition-colors cursor-pointer">
+            Reset filters
+          </button>
+        </div>
+
+      </div>
     </section>
 
-    <section id="panel-request" class="tab-panel" role="tabpanel">
-      <h1>Fuck You 2</h1>
+    <!-- SECTION 2: REQUEST BLOOD -->
+    <section id="panel-request" class="tab-panel min-h-screen pt-28 px-6 text-center" role="tabpanel">
+      <h1 class="font-display text-3xl font-bold text-white">Request Blood</h1>
     </section>
 
-    <section id="panel-donate" class="tab-panel" role="tabpanel">
-      <h1>Fuck You 3</h1>
+    <!-- SECTION 3: DONATE BLOOD -->
+    <section id="panel-donate" class="tab-panel min-h-screen pt-28 px-6 text-center" role="tabpanel">
+      <h1 class="font-display text-3xl font-bold text-white">Donate Blood</h1>
     </section>
+
   </main>
 
+  <!-- Modal Overlay -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-[9990] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modalContent" class="glass-panel bg-[#0b0b0f]/95 rounded-2xl max-w-md w-full max-h-[85vh] overflow-y-auto p-6 border border-white/10 shadow-2xl animate-fade-up"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-24 right-6 z-[9991] opacity-0 translate-y-3 transition-all duration-300">
+    <div class="glass-panel bg-[#0e0e13]/95 border border-white/10 rounded-xl px-4 py-3 shadow-2xl flex items-center gap-2.5 text-xs font-medium text-zinc-200">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
 
   <!-- DOCK -->
   <div class="capsule-dock">
