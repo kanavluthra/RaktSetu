@@ -2,7 +2,7 @@
 
 A peer-to-peer urgent blood donation and coordination platform designed to connect patients and hospitals with nearby verified donors when every minute counts.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Cloudflare_Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://google.com)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Cloudflare_Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://raktsetu.pages.dev)
 
 ---
 
@@ -42,12 +42,23 @@ During medical emergencies, finding the right blood group quickly often relies o
 ## Project Structure
 
 ```text
-RaktSetu/
-├── index.html          # Main entry point and UI layout
+RaktSetu.com/
 ├── assets/
-├── scripts/        # Java scripts used for animations and backend processing
-├── styles/          # Styling and responsive layout
-└── README.md
+│   ├── icons/
+│   ├── images/
+│   └── logos/
+│       ├── RaktSetu_logo.png
+│       └── RaktSetu_logo.webp
+├── scripts/
+│   ├── dock.js
+│   └── preloader.js
+├── styles/
+│   ├── dock.css
+│   ├── header.css
+│   └── preloader.css
+├── index.html
+└── README.MD
+
 ```
 
 ---
