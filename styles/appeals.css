@@ -136,3 +136,15 @@
 ::-webkit-scrollbar-track { background: #050507; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+
+
+/* Greyed-out, low-profile footer styling */
+.raktsetu-about {
+  filter: grayscale(100%);
+  opacity: 0.65;
+  transition: opacity 0.25s ease;
+}
+
+.raktsetu-about:hover {
+  opacity: 0.9;
+}
