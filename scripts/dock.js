@@ -64,26 +64,34 @@
     }
 
     function renderVisuals() {
-    // 1. Outer capsule center-pivot 3D spring bounce
-    if (prefersReducedMotion) {
-        capsule.style.transform = 'none';
-    } else {
-        capsule.style.transform =
-        'rotateX(' + cap.rx.toFixed(2) + 'deg) ' +
-        'rotateY(' + cap.ry.toFixed(2) + 'deg) ' +
-        'scale(' + cap.s.toFixed(4) + ')';
-    }
+        // 1. Outer capsule 3D spring bounce — clear transform when idle so text/SVGs stay crisp
+        const isCapIdle =
+            !pointerActive &&
+            Math.abs(cap.s - 1) < 0.0005 &&
+            Math.abs(cap.rx) < 0.02 &&
+            Math.abs(cap.ry) < 0.02;
 
-    // 2. Inner active pill zero-bounce glide + subtle velocity-linked horizontal stretch
-    const speed = Math.abs(pill.vx);
-    const stretch = prefersReducedMotion ? 0 : Math.min(speed * 0.00012, 0.06);
-    const pillSx = 1 + stretch;
-    const pillSy = 1 - stretch * 0.8;
+        if (prefersReducedMotion || isCapIdle) {
+            capsule.style.transform = '';
+        } else {
+            capsule.style.transform =
+                'perspective(700px) ' +
+                'rotateX(' + cap.rx.toFixed(2) + 'deg) ' +
+                'rotateY(' + cap.ry.toFixed(2) + 'deg) ' +
+                'scale(' + cap.s.toFixed(4) + ')';
+        }
 
-    liquidPill.style.width = pill.w.toFixed(2) + 'px';
-    liquidPill.style.transform =
-        'translate3d(' + pill.x.toFixed(2) + 'px, 0, 0) ' +
-        'scale(' + pillSx.toFixed(4) + ', ' + pillSy.toFixed(4) + ')';
+        // 2. Inner active pill zero-bounce glide + subtle velocity-linked horizontal stretch
+        const speed = Math.abs(pill.vx);
+        const isPillIdle = !isDragging && speed < 0.5 && Math.abs(pill.x - pill.tx) < 0.06;
+        const stretch = (prefersReducedMotion || isPillIdle) ? 0 : Math.min(speed * 0.00012, 0.06);
+        const pillSx = 1 + stretch;
+        const pillSy = 1 - stretch * 0.8;
+
+        liquidPill.style.width = Math.round(pill.w) + 'px';
+        liquidPill.style.transform = isPillIdle
+            ? 'translate3d(' + Math.round(pill.x) + 'px, 0, 0)'
+            : 'translate3d(' + pill.x.toFixed(2) + 'px, 0, 0) scale(' + pillSx.toFixed(4) + ', ' + pillSy.toFixed(4) + ')';
     }
 
     function tick(now) {
