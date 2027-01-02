@@ -57,7 +57,9 @@ RaktSetu.com/
 │   ├── header.css
 │   └── preloader.css
 ├── index.html
-└── README.MD
+├── README.md
+├── robots.txt
+└── sitemap.xml
 
 ```
 
