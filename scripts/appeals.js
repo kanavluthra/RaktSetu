@@ -13,24 +13,24 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const SAMPLE_APPEALS = [
-    { id: 'APL-101', bloodGroup: 'O+',  urgency: 'Critical', hospital: 'AIIMS Bhopal',                area: 'Saket Nagar, Bhopal',   units: 2, distance: '1.4 km away', posted: '8 mins ago',  patientNote: 'Emergency trauma surgery in ICU-2' },
-    { id: 'APL-102', bloodGroup: 'O+',  urgency: 'Urgent',   hospital: 'Bansal Hospital',             area: 'Shahpura, Bhopal',      units: 1, distance: '2.8 km away', posted: '26 mins ago', patientNote: 'Scheduled cardiac procedure' },
-    { id: 'APL-103', bloodGroup: 'O+',  urgency: 'Standard', hospital: 'Hamidia Hospital',            area: 'Royal Market, Bhopal',  units: 2, distance: '4.1 km away', posted: '1 hr ago',    patientNote: 'Thalassemia transfusion support' },
-    { id: 'APL-104', bloodGroup: 'A+',  urgency: 'Critical', hospital: 'Apollo Hospital',             area: 'Vijay Nagar, Indore',   units: 3, distance: '1.9 km away', posted: '12 mins ago', patientNote: 'Post-operative hemoglobin drop' },
-    { id: 'APL-105', bloodGroup: 'A+',  urgency: 'Standard', hospital: 'Narmada Trauma Centre',       area: 'Arera Colony, Bhopal',  units: 1, distance: '3.2 km away', posted: '2 hrs ago',   patientNote: 'Orthopedic ward standby' },
-    { id: 'APL-106', bloodGroup: 'A-',  urgency: 'Critical', hospital: 'Fortis Escorts Hospital',     area: 'Okhla Road, New Delhi', units: 2, distance: '2.1 km away', posted: '15 mins ago', patientNote: 'Rare negative type needed immediately' },
-    { id: 'APL-107', bloodGroup: 'A-',  urgency: 'Urgent',   hospital: 'Chirayu Medical College',     area: 'Bairagarh, Bhopal',     units: 1, distance: '6.4 km away', posted: '50 mins ago', patientNote: 'Maternity ward requirement' },
-    { id: 'APL-108', bloodGroup: 'B+',  urgency: 'Urgent',   hospital: 'Max Super Speciality',        area: 'Saket, New Delhi',      units: 2, distance: '1.7 km away', posted: '31 mins ago', patientNote: 'Oncology platelet & whole blood' },
-    { id: 'APL-109', bloodGroup: 'B+',  urgency: 'Critical', hospital: 'Bombay Hospital',             area: 'Ring Road, Indore',     units: 2, distance: '3.5 km away', posted: '19 mins ago', patientNote: 'Emergency GI bleed stabilization' },
-    { id: 'APL-110', bloodGroup: 'B+',  urgency: 'Standard', hospital: 'JK Hospital',                 area: 'Kolar Road, Bhopal',    units: 1, distance: '5.0 km away', posted: '3 hrs ago',   patientNote: 'Routine dialysis support' },
-    { id: 'APL-111', bloodGroup: 'B-',  urgency: 'Critical', hospital: 'AIIMS Bhopal',                area: 'Saket Nagar, Bhopal',   units: 1, distance: '1.4 km away', posted: '6 mins ago',  patientNote: 'Neonatal ICU urgent request' },
-    { id: 'APL-112', bloodGroup: 'B-',  urgency: 'Standard', hospital: 'Noble Multispeciality',       area: 'Misrod, Bhopal',        units: 2, distance: '7.2 km away', posted: '4 hrs ago',   patientNote: 'Planned surgery tomorrow morning' },
-    { id: 'APL-113', bloodGroup: 'AB+', urgency: 'Urgent',   hospital: 'Bansal Hospital',             area: 'Shahpura, Bhopal',      units: 2, distance: '2.8 km away', posted: '42 mins ago', patientNote: 'Plasma & whole blood needed' },
-    { id: 'APL-114', bloodGroup: 'AB+', urgency: 'Standard', hospital: 'Medanta Hospital',            area: 'Vijay Nagar, Indore',   units: 1, distance: '4.6 km away', posted: '2 hrs ago',   patientNote: 'Anemia management unit' },
-    { id: 'APL-115', bloodGroup: 'AB-', urgency: 'Critical', hospital: 'Apollo Hospital',             area: 'Sarita Vihar, Delhi',   units: 1, distance: '2.3 km away', posted: '10 mins ago', patientNote: 'Rare AB- needed in Surgical ICU' },
-    { id: 'APL-116', bloodGroup: 'AB-', urgency: 'Urgent',   hospital: 'Hamidia Hospital',            area: 'Royal Market, Bhopal',  units: 1, distance: '4.1 km away', posted: '1 hr ago',    patientNote: 'Hematology ward standby' },
-    { id: 'APL-117', bloodGroup: 'O-',  urgency: 'Critical', hospital: 'Fortis Memorial',             area: 'Sector 44, Gurugram',   units: 2, distance: '1.1 km away', posted: '4 mins ago',  patientNote: 'Universal donor needed in ER' },
-    { id: 'APL-118', bloodGroup: 'O-',  urgency: 'Urgent',   hospital: 'AIIMS Bhopal',                area: 'Saket Nagar, Bhopal',   units: 1, distance: '1.4 km away', posted: '38 mins ago', patientNote: 'Pediatric ward transfusion' }
+    { id: 'APL-101', bloodGroup: 'O+',  urgency: 'Critical', hospital: 'AIIMS Bhopal',                area: 'Saket Nagar, Bhopal',   units: 2, gPin: 'xxx', timeStamp: 'xxx',  patientNote: 'Emergency trauma surgery in ICU-2' },
+    { id: 'APL-102', bloodGroup: 'O+',  urgency: 'Urgent',   hospital: 'Bansal Hospital',             area: 'Shahpura, Bhopal',      units: 1, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Scheduled cardiac procedure' },
+    { id: 'APL-103', bloodGroup: 'O+',  urgency: 'Standard', hospital: 'Hamidia Hospital',            area: 'Royal Market, Bhopal',  units: 2, gPin: 'xxx', timeStamp: 'xxx',    patientNote: 'Thalassemia transfusion support' },
+    { id: 'APL-104', bloodGroup: 'A+',  urgency: 'Critical', hospital: 'Apollo Hospital',             area: 'Vijay Nagar, Indore',   units: 3, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Post-operative hemoglobin drop' },
+    { id: 'APL-105', bloodGroup: 'A+',  urgency: 'Standard', hospital: 'Narmada Trauma Centre',       area: 'Arera Colony, Bhopal',  units: 1, gPin: 'xxx', timeStamp: 'xxx',   patientNote: 'Orthopedic ward standby' },
+    { id: 'APL-106', bloodGroup: 'A-',  urgency: 'Critical', hospital: 'Fortis Escorts Hospital',     area: 'Okhla Road, New Delhi', units: 2, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Rare negative type needed immediately' },
+    { id: 'APL-107', bloodGroup: 'A-',  urgency: 'Urgent',   hospital: 'Chirayu Medical College',     area: 'Bairagarh, Bhopal',     units: 1, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Maternity ward requirement' },
+    { id: 'APL-108', bloodGroup: 'B+',  urgency: 'Urgent',   hospital: 'Max Super Speciality',        area: 'Saket, New Delhi',      units: 2, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Oncology platelet & whole blood' },
+    { id: 'APL-109', bloodGroup: 'B+',  urgency: 'Critical', hospital: 'Bombay Hospital',             area: 'Ring Road, Indore',     units: 2, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Emergency GI bleed stabilization' },
+    { id: 'APL-110', bloodGroup: 'B+',  urgency: 'Standard', hospital: 'JK Hospital',                 area: 'Kolar Road, Bhopal',    units: 1, gPin: 'xxx', timeStamp: 'xxx',   patientNote: 'Routine dialysis support' },
+    { id: 'APL-111', bloodGroup: 'B-',  urgency: 'Critical', hospital: 'AIIMS Bhopal',                area: 'Saket Nagar, Bhopal',   units: 1, gPin: 'xxx', timeStamp: 'xxx',  patientNote: 'Neonatal ICU urgent request' },
+    { id: 'APL-112', bloodGroup: 'B-',  urgency: 'Standard', hospital: 'Noble Multispeciality',       area: 'Misrod, Bhopal',        units: 2, gPin: 'xxx', timeStamp: 'xxx',   patientNote: 'Planned surgery tomorrow morning' },
+    { id: 'APL-113', bloodGroup: 'AB+', urgency: 'Urgent',   hospital: 'Bansal Hospital',             area: 'Shahpura, Bhopal',      units: 2, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Plasma & whole blood needed' },
+    { id: 'APL-114', bloodGroup: 'AB+', urgency: 'Standard', hospital: 'Medanta Hospital',            area: 'Vijay Nagar, Indore',   units: 1, gPin: 'xxx', timeStamp: 'xxx',   patientNote: 'Anemia management unit' },
+    { id: 'APL-115', bloodGroup: 'AB-', urgency: 'Critical', hospital: 'Apollo Hospital',             area: 'Sarita Vihar, Delhi',   units: 1, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Rare AB- needed in Surgical ICU' },
+    { id: 'APL-116', bloodGroup: 'AB-', urgency: 'Urgent',   hospital: 'Hamidia Hospital',            area: 'Royal Market, Bhopal',  units: 1, gPin: 'xxx', timeStamp: 'xxx',    patientNote: 'Hematology ward standby' },
+    { id: 'APL-117', bloodGroup: 'O-',  urgency: 'Critical', hospital: 'Fortis Memorial',             area: 'Sector 44, Gurugram',   units: 2, gPin: 'xxx', timeStamp: 'xxx',  patientNote: 'Universal donor needed in ER' },
+    { id: 'APL-118', bloodGroup: 'O-',  urgency: 'Urgent',   hospital: 'AIIMS Bhopal',                area: 'Saket Nagar, Bhopal',   units: 1, gPin: 'xxx', timeStamp: 'xxx', patientNote: 'Pediatric ward transfusion' }
   ];
 
   const URGENCY_STYLES = {
